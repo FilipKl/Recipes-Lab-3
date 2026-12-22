@@ -1,0 +1,97 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/coverage/
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio will place build artifacts here
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# Widget Preview related
+.widget_preview/
+
+# Local Firebase client configuration, including flavor and download copies
+google-services*.json
+GoogleService-Info*.plist
+firebase_options*.dart
+firebase_app_id_file.json
+.firebaserc
+.firebase/
+/firebase.json
+
+# Local environment and service credentials
+.env
+.env.*
+!.env.example
+*.env
+secrets/
+secrets.json
+secrets.properties
+credentials.json
+application_default_credentials.json
+client_secret*.json
+*service-account*.json
+*service_account*.json
+*serviceAccount*.json
+*firebase-adminsdk*.json
+.npmrc
+.netrc
+
+# Signing material and machine-local settings
+local.properties
+key.properties
+keystore.properties
+signing.properties
+*.jks
+*.keystore
+*.pem
+*.p12
+*.p8
+*.pfx
+*.key
+*.mobileprovision
+*.provisionprofile
+
+# Build caches, binaries and local archives can contain embedded configuration
+.gradle/
+.kotlin/
+build/
+*.apk
+*.aab
+*.apks
+*.ipa
+*.hprof
+*.zip
