@@ -79,7 +79,8 @@ class NotificationService extends ChangeNotifier {
       debugPrint('Firebase connected: ${Firebase.app().options.projectId}');
     } catch (error) {
       debugPrint(
-        'Firebase unavailable (${error.runtimeType}). Check android/app/google-services.json.',
+        'Firebase unavailable (${error.runtimeType}). '
+        'Check google-services.json or Firebase environment variables.',
       );
     }
     await refresh();

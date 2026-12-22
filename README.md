@@ -48,12 +48,27 @@ flutter run
 
 ### Поврзување со Firebase Cloud Messaging
 
-Конфигурацијата за Firebase е изоставена од репозиториумот. За да го поврзете уредот со сопствен проект на Firebase, користете уред или емулатор со Google Play services.
+**Пробно известување** работи веднаш по вклучување на потсетникот, дури и без Firebase. За регистрација на уредот во Firebase Cloud Messaging (FCM) потребни се Google Play services и клиентска конфигурација.
 
-1. Во [конзолата на Firebase](https://console.firebase.google.com/) регистрирајте Android апликација со пакет `mk.finki.mis.recipes.lab3`.
-2. Преземете го `google-services.json` и поставете го во `android/app/`. При компајлирање, [Google Services Gradle plugin](android/app/build.gradle.kts) ја вчитува конфигурацијата.
-3. Целосно сопрете ја апликацијата и повторно извршете `flutter run`. Во конзолата побарајте `Firebase connected` и идентификаторот на вашиот проект.
-4. Вклучете го дневниот потсетник и дозволете известувања. По успешна регистрација на уредот, во конзолата ќе се прикаже `Firebase Messaging: device registered`.
+Во [конзолата на Firebase](https://console.firebase.google.com/) изберете Android апликација со пакет `mk.finki.mis.recipes.lab3` или регистрирајте ја во свој проект. Преземете го нејзиниот `google-services.json` и изберете еден од следниве начини за поврзување.
+
+- **Со датотека** — зачувајте ја преземената датотека како `android/app/google-services.json`. Оваа конфигурација има предност.
+- **Со променливи** — копирајте го [`.env.example`](.env.example) како `.env` во коренската папка до `pubspec.yaml`. Внесете ги петте вредности без наводници. Можете да ги зададете и како променливи на околината пред да извршите `flutter run`. Тие имаат предност пред вредностите во `.env`.
+
+| Променлива | Поле во `google-services.json` |
+| --- | --- |
+| `FIREBASE_PROJECT_NUMBER` | `project_info.project_number` |
+| `FIREBASE_PROJECT_ID` | `project_info.project_id` |
+| `FIREBASE_STORAGE_BUCKET` | `project_info.storage_bucket` |
+| `FIREBASE_APP_ID` | `client_info.mobilesdk_app_id` за Android клиентот |
+| `FIREBASE_API_KEY` | `api_key[0].current_key` за истиот клиент |
+
+Кога користите променливи, [Gradle](android/app/build.gradle.kts) ги внесува вредностите во [шаблонот за Firebase](android/app/google-services.json.template) и го генерира `google-services.json` во `build/app/generated/firebase/`. Git ги игнорира `.env`, локалната конфигурација и генерираните датотеки. Вредностите се вградуваат во Android апликацијата. Користете само [клиентски податоци за Firebase](https://firebase.google.com/docs/projects/api-keys). Никогаш не внесувајте приватни клучеви или податоци за сервисна сметка.
+
+**Проверка на поврзувањето**
+
+1. Целосно сопрете ја апликацијата и извршете `flutter run`. Во конзолата побарајте `Firebase connected` и идентификаторот на проектот.
+2. Вклучете го дневниот потсетник и дозволете известувања. По успешна регистрација во FCM ќе се прикаже `Firebase Messaging: device registered`.
 
 [Сервисот за известувања](lib/services/notification_service.dart) ги обработува пораките од [Firebase Cloud Messaging](https://firebase.google.com/docs/cloud-messaging/flutter/client). Кога апликацијата е отворена, примената порака се прикажува како локално известување. Допир на порака од заднина или по затворање на апликацијата го отвора рецептот на денот. За дневниот распоред не е потребен сервер.
 
