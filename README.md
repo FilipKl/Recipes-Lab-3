@@ -70,6 +70,10 @@ flutter run
 1. Целосно сопрете ја апликацијата и извршете `flutter run`. Во конзолата побарајте `Firebase connected` и идентификаторот на проектот.
 2. Вклучете го дневниот потсетник и дозволете известувања. По успешна регистрација во FCM ќе се прикаже `Firebase Messaging: device registered`.
 
+На снимката од Android Studio Logcat се гледа дека Firebase успешно се иницијализира и дека уредот се регистрира во FCM за апликацијата `mk.finki.mis.recipes.lab3`.
+
+![Успешна иницијализација на Firebase и регистрација на уредот во Firebase Cloud Messaging](screenshots/firebase-registration.png)
+
 [Сервисот за известувања](lib/services/notification_service.dart) ги обработува пораките од [Firebase Cloud Messaging](https://firebase.google.com/docs/cloud-messaging/flutter/client). Кога апликацијата е отворена, примената порака се прикажува како локално известување. Допир на порака од заднина или по затворање на апликацијата го отвора рецептот на денот. За дневниот распоред не е потребен сервер.
 
 ## Проверка
